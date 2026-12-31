@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Rubik", "Heebo", system-ui, sans-serif;
+  --font-sans: "Heebo", system-ui, -apple-system, sans-serif;
+  --font-script: "Caveat", "Amatic SC", cursive;
+  --font-script-he: "Amatic SC", "Rubik", cursive;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes shimmer-slide {
+  to {
+    transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+  @keyframes spin-around {
+  0% {
+    transform: translateZ(0) rotate(0);
+    }
+  15%, 35% {
+    transform: translateZ(0) rotate(90deg);
+    }
+  65%, 85% {
+    transform: translateZ(0) rotate(270deg);
+    }
+  100% {
+    transform: translateZ(0) rotate(360deg);
+    }
+  }
+  @keyframes marquee {
+  from {
+    transform: translateX(0);
+    }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+    }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+}
+
+:root {
+  --radius: 0.9rem;
+
+  /* GO.Land Warm Mountain Lodge Tokens */
+  --lodge-basalt-deep: #16110d;
+  --lodge-basalt: #1f1813;
+  --lodge-walnut: #2b2119;
+  --lodge-parchment: #f5efe3;
+  --lodge-cream: #fbf7ef;
+  --lodge-ink: #241a12;
+  --lodge-ink-soft: #564538;
+  --lodge-cedar: #9c6a3e;
+  --lodge-amber: #d9922c;
+  --lodge-amber-bright: #f3be5e;
+  --lodge-olive: #384e3c;
+  --lodge-olive-light: #557256;
+  --lodge-crimson: #a63a2b;
+  --vr-accent-blue: #58a6ff;
+  --vr-accent-violet: #8b6bff;
+  --lt-accent-emerald: #32c48d;
+
+  /* shadcn semantic mapping (dark-lodge atmospheric base with high-contrast parchment cards) */
+  --background: #16110d;
+  --foreground: #f5efe3;
+  --card: #f5efe3;
+  --card-foreground: #241a12;
+  --popover: #221a14;
+  --popover-foreground: #f5efe3;
+  --primary: #d9922c;
+  --primary-foreground: #1a120b;
+  --secondary: #384e3c;
+  --secondary-foreground: #f5efe3;
+  --muted: #2d231b;
+  --muted-foreground: #cbbda9;
+  --accent: #9c6a3e;
+  --accent-foreground: #fbf7ef;
+  --destructive: #a63a2b;
+  --destructive-foreground: #fbf7ef;
+  --border: rgba(217, 146, 44, 0.24);
+  --input: rgba(245, 239, 227, 0.14);
+  --ring: #f3be5e;
+
+  /* Calibrated motion curves (emil-design-eng / animate) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    background-color: var(--lodge-basalt-deep);
+    color: var(--lodge-parchment);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    /* Note: native scroll-behavior: smooth intentionally omitted so Lenis + anchor jumps never fight (Dec 2026 Vivek Bhange fix) */
+  }
+
+  body {
+    background-color: var(--lodge-basalt-deep);
+    color: var(--lodge-parchment);
+    min-height: 100svh;
+    overflow-x: clip;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, summary, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Handwritten brush accents (respect RTL Hebrew vs LTR English) */
+.font-hand {
+  font-family: "Caveat", "Amatic SC", cursive;
+}
+html[dir="rtl"] .font-hand {
+  font-family: "Rubik", "Heebo", sans-serif;
+  font-weight: 700;
+  font-size: 0.92em;
+  letter-spacing: -0.01em;
+}
+
+/* Warm handmade paper card surface with subtle layered physical depth */
+.lodge-parchment {
+  background:
+    radial-gradient(120% 90% at 15% 0%, rgba(255, 252, 244, 0.94), rgba(244, 236, 222, 0.94) 60%, rgba(232, 220, 200, 0.92)),
+    linear-gradient(180deg, #faf4e8 0%, #ede2cd 100%);
+  color: var(--lodge-ink);
+  box-shadow:
+    0 24px 60px -24px rgba(8, 5, 3, 0.65),
+    0 8px 20px -10px rgba(8, 5, 3, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(156, 106, 62, 0.25);
+  border: 1px solid rgba(156, 106, 62, 0.34);
+}
+
+/* Dark warm basalt & reclaimed timber glass surface floating over the 3D world */
+.lodge-timber-glass {
+  background:
+    linear-gradient(155deg, rgba(36, 27, 20, 0.90) 0%, rgba(21, 16, 12, 0.93) 100%);
+  backdrop-filter: blur(14px) saturate(1.18);
+  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+  border: 1px solid rgba(217, 146, 44, 0.28);
+  box-shadow:
+    0 26px 64px -22px rgba(5, 3, 2, 0.80),
+    inset 0 1px 0 rgba(243, 190, 94, 0.18);
+}
+
+.lodge-header-bar {
+  background: rgba(20, 15, 11, 0.95);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid rgba(217, 146, 44, 0.30);
+  box-shadow:
+    0 18px 40px -16px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(243, 190, 94, 0.16);
+}
+
+/* Framed subtle VR neon bezel — strictly framed accent inside warm oak! */
+.vr-framed-bezel {
+  background: linear-gradient(145deg, #4b3320 0%, #2b1d12 52%, #422b1a 100%);
+  border: 1px solid rgba(156, 106, 62, 0.55);
+  box-shadow:
+    0 28px 65px -20px rgba(4, 3, 8, 0.82),
+    0 0 0 1px rgba(88, 166, 255, 0.24),
+    0 0 36px -10px rgba(88, 166, 255, 0.32),
+    0 0 60px -18px rgba(139, 107, 255, 0.24),
+    inset 0 1px 0 rgba(255, 220, 175, 0.28);
+}
+
+/* Subtle organic brushstroke divider using SVG clip-path edge */
+.brush-divider {
+  height: 18px;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(217, 146, 44, 0), rgba(156, 106, 62, 0.55) 18%, rgba(217, 146, 44, 0.75) 50%, rgba(56, 78, 60, 0.55) 82%, rgba(217, 146, 44, 0));
+  clip-path: polygon(
+    0% 55%, 8% 30%, 16% 65%, 26% 24%, 38% 58%, 49% 20%, 60% 62%, 72% 28%, 84% 66%, 92% 35%, 100% 52%,
+    100% 68%, 90% 58%, 80% 82%, 68% 48%, 55% 84%, 44% 52%, 32% 86%, 21% 45%, 11% 78%, 0% 64%
+  );
+  opacity: 0.72;
+}
+
+/* Rounded vignetted lodge frame echoing the circular GO.Land crest */
+.lodge-photo-frame {
+  position: relative;
+  overflow: clip;
+  border-radius: 1.5rem;
+  border: 3px solid rgba(156, 106, 62, 0.52);
+  box-shadow:
+    0 24px 48px -18px rgba(6, 4, 2, 0.78),
+    0 6px 14px -6px rgba(6, 4, 2, 0.55),
+    inset 0 0 0 1px rgba(245, 239, 227, 0.14);
+}
+.lodge-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at center, transparent 54%, rgba(22, 16, 11, 0.42) 100%);
+}
+
+/* Subtle olive sprig multiply blend so pure white disappears on parchment */
+.olive-ornament {
+  mix-blend-mode: multiply;
+  filter: contrast(1.08) brightness(1.04);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Magic UI keyframes */
+@keyframes shimmer-slide {
+  to {
+    transform: translate(calc(100cqw - 100%), 0);
+  }
+}
+@keyframes spin-around {
+  0% {
+    transform: translateZ(0) rotate(0);
+  }
+  15%, 35% {
+    transform: translateZ(0) rotate(90deg);
+  }
+  65%, 85% {
+    transform: translateZ(0) rotate(270deg);
+  }
+  100% {
+    transform: translateZ(0) rotate(360deg);
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap, 0.75rem)));
+  }
+}
+@keyframes marquee-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100% + var(--gap, 0.75rem)));
+  }
+}
+@keyframes border-beam {
+  100% {
+    offset-distance: 100%;
+  }
+}
+@keyframes lantern-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-shimmer-slide {
+  animation: shimmer-slide var(--speed, 3s) ease-in-out infinite alternate;
+}
+.animate-spin-around {
+  animation: spin-around calc(var(--speed, 3s) * 2) infinite linear;
+}
+.animate-marquee {
+  animation: marquee var(--duration, 34s) linear infinite;
+}
+html[dir="rtl"] .animate-marquee {
+  animation-name: marquee-rtl;
+}
+.animate-lantern-float {
+  animation: lantern-float 4.8s ease-in-out infinite;
+}
+
+/* Native CSS Scroll-Driven reveal — animation-timeline ALWAYS declared AFTER animation shorthand! */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-rise {
+      animation: lodge-scroll-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 26%;
+    }
+  }
+}
+
+@keyframes lodge-scroll-rise {
+  from {
+    opacity: 0.18;
+    transform: translateY(28px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Active press feedback — responsive tactile detent on every control */
+.tactile-press {
+  transition: transform 150ms var(--ease-out), opacity 150ms var(--ease-out);
+}
+.tactile-press:active {
+  transform: scale(0.965);
+}
+
+/* Gate hover motion for real pointer devices only (no sticky hover on touch phones) */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition: transform 240ms var(--ease-out), opacity 200ms var(--ease-out);
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* Graceful Reduced Motion — gentler, zero travel */
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer-slide,
+  .animate-spin-around,
+  .animate-marquee,
+  .animate-lantern-float,
+  .scroll-rise {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .hover-lift:hover {
+    transform: none !important;
+  }
+}
